@@ -1,0 +1,525 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#080808">
+<meta name="description" content="صرخة التابوت - اكتشف عالم قصص الرعب والغموض.">
+<title>صرخة التابوت | COFFIN SCREAM</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html { scroll-behavior: smooth; }
+
+:root {
+  --red: #e11d35;
+  --dark: #080808;
+  --gray: #aaa;
+}
+
+body {
+  background: var(--dark);
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  overflow-x: hidden;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  width: 88%;
+  max-width: 1200px;
+  margin: auto;
+}
+
+/* HEADER */
+
+header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  background: rgba(8,8,8,.92);
+  backdrop-filter: blur(15px);
+  border-bottom: 1px solid #ffffff12;
+}
+
+.navbar {
+  min-height: 78px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 900;
+  color: var(--red);
+}
+
+.logo span { color: white; }
+
+.nav-links {
+  display: flex;
+  gap: 28px;
+}
+
+.nav-links a {
+  color: #bbb;
+  font-size: 14px;
+  transition: .3s;
+}
+
+.nav-links a:hover { color: var(--red); }
+
+.nav-button {
+  background: var(--red);
+  padding: 9px 20px;
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: bold;
+}
+
+/* HERO */
+
+.hero {
+  min-height: 620px;
+  position: relative;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  background:
+    linear-gradient(90deg, rgba(8,8,8,.15), #080808 95%),
+    linear-gradient(0deg, #080808, transparent 45%),
+    url("https://images.unsplash.com/photo-1518709268805-4e9042af9f23?w=1800") center/cover;
+}
+
+.hero::before {
+  content: "";
+  position: absolute;
+  width: 450px;
+  height: 450px;
+  background: #d20e3020;
+  filter: blur(100px);
+  top: 15%;
+  left: -150px;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  max-width: 650px;
+  padding: 90px 0;
+  animation: appear 1s ease;
+}
+
+.tag {
+  display: inline-block;
+  color: #ff5368;
+  background: #e11d3518;
+  border: 1px solid #e11d3540;
+  border-radius: 30px;
+  padding: 6px 16px;
+  font-size: 12px;
+  margin-bottom: 25px;
+}
+
+.hero h1 {
+  font-size: clamp(42px, 7vw, 78px);
+  line-height: 1.3;
+  font-weight: 900;
+  margin-bottom: 20px;
+}
+
+.hero h1 span {
+  color: var(--red);
+  text-shadow: 0 0 35px #e11d3560;
+}
+
+.hero p {
+  color: #b8b8b8;
+  font-size: 16px;
+  max-width: 530px;
+  line-height: 2.1;
+  margin-bottom: 32px;
+}
+
+.hero-actions {
+  display: flex;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  padding: 13px 27px;
+  border-radius: 7px;
+  font-size: 14px;
+  font-weight: 800;
+  transition: .3s;
+}
+
+.btn-red {
+  background: var(--red);
+  box-shadow: 0 8px 30px #e11d3530;
+}
+
+.btn-red:hover {
+  background: #ff3049;
+  transform: translateY(-4px);
+}
+
+.btn-outline {
+  border: 1px solid #ffffff35;
+  color: white;
+}
+
+/* SECTIONS */
+
+.section { padding: 90px 0; }
+
+.section-heading { margin-bottom: 40px; }
+
+.section-heading small {
+  color: var(--red);
+  font-weight: bold;
+  letter-spacing: 2px;
+}
+
+.section-heading h2 {
+  font-size: 32px;
+  font-weight: 900;
+  margin-top: 8px;
+}
+
+.section-heading p {
+  color: var(--gray);
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+/* ABOUT */
+
+.about-box {
+  background: linear-gradient(120deg, #191010, #101010);
+  border: 1px solid #ffffff12;
+  border-radius: 18px;
+  padding: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 30px;
+}
+
+.about-text { max-width: 680px; }
+
+.about-text h3 {
+  font-size: 26px;
+  margin-bottom: 14px;
+}
+
+.about-text p {
+  color: #aaa;
+  line-height: 2.1;
+  font-size: 14px;
+}
+
+.about-icon {
+  font-size: 90px;
+  color: var(--red);
+  text-shadow: 0 0 45px #e11d3560;
+}
+
+/* CARDS */
+
+.cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 22px;
+}
+
+.card {
+  position: relative;
+  padding: 30px 25px;
+  background: linear-gradient(145deg, #191919, #101010);
+  border: 1px solid #ffffff12;
+  border-radius: 15px;
+  transition: .35s;
+  overflow: hidden;
+}
+
+.card:hover {
+  transform: translateY(-9px);
+  border-color: #e11d3570;
+}
+
+.card-icon {
+  font-size: 34px;
+  margin-bottom: 20px;
+}
+
+.card h3 {
+  color: white;
+  font-size: 19px;
+  margin-bottom: 10px;
+}
+
+.card p {
+  color: #999;
+  font-size: 13px;
+  line-height: 2;
+}
+
+/* YOUTUBE */
+
+.youtube-section {
+  background: radial-gradient(ellipse at center, #301016, #0b0b0b 70%);
+  text-align: center;
+  border-top: 1px solid #ffffff0d;
+  border-bottom: 1px solid #ffffff0d;
+}
+
+.youtube-section h2 {
+  font-size: 35px;
+  margin-bottom: 12px;
+}
+
+.youtube-section p {
+  color: #aaa;
+  font-size: 14px;
+  margin-bottom: 28px;
+}
+
+/* FOOTER */
+
+footer {
+  padding: 35px 0;
+  text-align: center;
+  color: #777;
+  font-size: 12px;
+}
+
+footer strong { color: var(--red); }
+
+/* ANIMATION */
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* MOBILE */
+
+@media(max-width: 800px) {
+  .nav-links { gap: 12px; }
+
+  .nav-links a { font-size: 11px; }
+
+  .nav-button { display: none; }
+
+  .hero {
+    min-height: 550px;
+    background-position: center;
+  }
+
+  .cards { grid-template-columns: 1fr; }
+
+  .about-box {
+    flex-direction: column;
+    text-align: center;
+  }
+
+  .about-icon { font-size: 65px; }
+}
+
+@media(max-width: 480px) {
+  .container { width: 91%; }
+
+  .navbar {
+    min-height: 68px;
+    flex-wrap: wrap;
+    justify-content: center;
+    padding: 10px 0;
+    gap: 8px;
+  }
+
+  .logo {
+    width: 100%;
+    text-align: center;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .hero h1 { font-size: 43px; }
+
+  .hero p { font-size: 14px; }
+
+  .section { padding: 65px 0; }
+
+  .about-box { padding: 27px 20px; }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="container navbar">
+    <div class="logo">⚰ <span>صرخة التابوت</span></div>
+
+    <nav class="nav-links">
+      <a href="#home">الرئيسية</a>
+      <a href="#about">من نحن</a>
+      <a href="#world">عالمنا</a>
+      <a href="#youtube">يوتيوب</a>
+    </nav>
+
+    <a href="#youtube" class="nav-button">اكتشف القناة</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="container">
+    <div class="hero-content">
+
+      <div class="tag">مرحبًا بك في عالم الغموض</div>
+
+      <h1>
+        اقترب إن كنت<br>
+        تجرؤ على دخول<br>
+        <span>عالم الرعب</span>
+      </h1>
+
+      <p>
+        هنا تبدأ الحكايات الغامضة، وتنكشف الأسرار.
+        استعد لاكتشاف عالم مختلف من قصص الرعب والغموض.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#world" class="btn btn-red">اكتشف عالمنا ←</a>
+        <a href="#about" class="btn btn-outline">اعرف المزيد</a>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="about">
+  <div class="container">
+    <div class="about-box">
+
+      <div class="about-text">
+        <div class="section-heading">
+          <small>ABOUT US</small>
+          <h2>ما وراء صرخة التابوت</h2>
+        </div>
+
+        <p>
+          صرخة التابوت ليست مجرد قناة لقصص الرعب،
+          بل مساحة لاكتشاف الحكايات الغامضة والأحداث
+          المثيرة. نقدم لك تجارب سردية مختلفة تأخذك
+          إلى عوالم مليئة بالتشويق والغموض.
+        </p>
+      </div>
+
+      <div class="about-icon">⚰</div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section" id="world">
+  <div class="container">
+
+    <div class="section-heading">
+      <small>EXPLORE</small>
+      <h2>اكتشف عالمنا</h2>
+      <p>اختر ما تريد استكشافه.</p>
+    </div>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-icon">📖</div>
+        <h3>قصص الرعب</h3>
+        <p>
+          استكشف حكايات غامضة وقصصًا مليئة
+          بالتشويق والأحداث غير المتوقعة.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🔍</div>
+        <h3>الألغاز والأسرار</h3>
+        <p>
+          اكتشف التفاصيل المخفية وحاول
+          الوصول إلى الحقيقة بنفسك.
+        </p>
+      </div>
+
+      <div class="card">
+        <div class="card-icon">🌑</div>
+        <h3>عالم الغموض</h3>
+        <p>
+          استعد لاكتشاف أجواء مختلفة
+          وتجارب مليئة بالغموض.
+        </p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="section youtube-section" id="youtube">
+  <div class="container">
+
+    <h2>هل أنت مستعد للمزيد؟</h2>
+
+    <p>
+      اكتشف فيديوهات وقصص صرخة التابوت
+      على قناتنا الرسمية.
+    </p>
+
+    <a href="#" class="btn btn-red" target="_blank">
+      ▶ زيارة قناة YouTube
+    </a>
+
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="container">
+    <strong>صرخة التابوت | COFFIN SCREAM</strong>
+    <p>© 2026 جميع الحقوق محفوظة.</p>
+  </div>
+</footer>
+
+</body>
+</html>
