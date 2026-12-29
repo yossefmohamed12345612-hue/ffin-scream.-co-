@@ -1,0 +1,3 @@
+*{box-sizing:border-box}body{margin:0;background:#080c10;color:#e8e0d5;font:17px/1.9 Cairo,Tahoma,sans-serif}
+main{max-width:720px;margin:auto;padding:16px}h1,h2{font-family:'Aref Ruqaa',Cairo,serif;color:#ff4a5e;line-height:1.5}h2{font-size:1.3rem;margin-top:28px}
+a{color:#ffb4bc}a:focus-visible{outline:3px solid #e3a04b}nav{display:flex;flex-wrap:wrap;gap:4px 16px;justify-content:center;padding:14px;border-bottom:1px solid #5a1520}footer nav{border:0;border-top:1px solid #5a1520}nav a{padding:6px 0}
