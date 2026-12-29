@@ -1,0 +1,57 @@
+{
+ "rules": {
+  ".read": "auth != null && auth.token.email === 'admin@coffinscream.app'",
+  ".write": "auth != null && auth.token.email === 'admin@coffinscream.app'",
+  "ck_stats": {
+   ".read": true,
+   "$k": {
+    ".write": true,
+    ".validate": "newData.isNumber() && newData.val() === (data.exists() ? data.val() : 0) + 1"
+   }
+  },
+  "ck_board": {
+   ".read": "auth != null",
+   "$g": {
+    "$uid": {
+     ".write": "auth != null && auth.uid === $uid",
+     "n": {
+      ".validate": "newData.isString() && newData.val().length <= 20"
+     }
+    }
+   }
+  },
+  "ck_visitors": {
+   "$id": {
+    ".write": "!data.exists()",
+    "name": {
+     ".validate": "newData.isString() && newData.val().length <= 20"
+    }
+   }
+  },
+  "ck_ideas": {
+   "$id": {
+    ".write": "!data.exists()",
+    "text": {
+     ".validate": "newData.isString() && newData.val().length <= 2000"
+    }
+   }
+  },
+  "ck_name_votes": {
+   "$uid": {
+    ".write": "auth != null && auth.uid === $uid"
+   }
+  },
+  "ck_players": {
+   "$uid": {
+    ".read": "auth != null && auth.uid === $uid",
+    ".write": "auth != null && auth.uid === $uid"
+   }
+  },
+  "ck_gift_once": {
+   ".write": "!data.exists()"
+  },
+  "ck_control": {
+   ".read": true
+  }
+ }
+}
